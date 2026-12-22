@@ -1,0 +1,13 @@
+﻿import fs from "node:fs";
+const b = fs.readFileSync("submit-log-unit234.txt");
+const u16 = b.toString("utf16le");
+const scores = [...u16.matchAll(/本次成绩\s*([\d.]+)\s*分/g)].map(m => m[1]);
+const attempts = [...u16.matchAll(/第\s*(\d+)\s*次作答/g)].map(m => m[1]);
+console.log("scores:", scores.join(", "), "| attempts:", attempts.join(", "));
+const u8 = b.toString("utf8");
+console.log("WORK URL count:", (u16.split("WORK URL").length - 1) + (u8.split("WORK URL").length - 1));
+console.log("NO WORK:", u16.includes("NO WORK") || u8.includes("NO WORK"));
+console.log("DONE count:", u16.split("D O N E").length - 1, u16.split("DONE").length - 1);
+const c = await (async () => new TextDecoder("utf-16le").decode(b))();
+const idx = [...u16.matchAll(/本次成绩/g)].map(m=>m.index);
+for (const i of idx.slice(0,4)) console.log("ctx:", u16.slice(Math.max(0,i-200), i+30).replace(/\s+/g," ").slice(-230));

@@ -1,0 +1,17 @@
+﻿import { chromium } from "playwright-core";
+const ROOT = "D:/dsh-workspace/hubs-auto";
+const ctx = await chromium.launchPersistentContext(ROOT + "/icourse-profile", { channel: "msedge", headless: true, viewport: { width: 1440, height: 900 }, locale: "zh-CN" });
+const page = ctx.pages()[0] || await ctx.newPage();
+await page.goto("https://www.icourse163.org/spoc/learn/HUST-1486416181?tid=1488313494#/learn/content", { waitUntil: "domcontentloaded", timeout: 60000 }).catch(e => console.log("goto err", e.message.slice(0,100)));
+await page.waitForTimeout(8000);
+console.log("URL", page.url().slice(0, 160));
+console.log("TITLE", await page.title());
+const body = await page.evaluate(() => document.body.innerText).catch(() => "");
+console.log("HEAD", body.slice(0, 500).replace(/\s+/g, " "));
+console.log("HAS_LOGIN_LINK", await page.locator(".navLoginBtn").count().catch(() => -1));
+const cookies = await ctx.cookies();
+console.log("COOKIES", cookies.filter(c => /icourse|passport|study|ntes|netease/i.test(c.domain + c.name)).map(c => c.domain + ":" + c.name).join(", ").slice(0, 400));
+await ctx.storageState({ path: ROOT + "/icourse163-state.json" }).catch(e => console.log("save err", e.message));
+console.log("STATE_SAVED");
+await page.screenshot({ path: ROOT + "/icourse-learn.png", timeout: 20000 }).catch(() => {});
+await ctx.close();

@@ -1,0 +1,57 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "编译当前文件",
+      "type": "shell",
+      "command": "gcc",
+      "args": [
+        "-g",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "${file}",
+        "-o",
+        "${fileDirname}\\${fileBasenameNoExtension}.exe"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "编译全部三个文件",
+      "type": "shell",
+      "command": "gcc -g -std=c11 -Wall -Wextra problem8.c -o problem8.exe; gcc -g -std=c11 -Wall -Wextra problem12.c -o problem12.exe; gcc -g -std=c11 -Wall -Wextra problem14.c -o problem14.exe; echo '三个程序均编译完成'",
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "运行当前文件",
+      "type": "shell",
+      "command": "chcp 65001 > $null; & \"${fileDirname}\\${fileBasenameNoExtension}.exe\"",
+      "dependsOn": "编译当前文件",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true,
+        "focus": true
+      }
+    }
+  ]
+}

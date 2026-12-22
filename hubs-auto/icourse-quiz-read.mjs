@@ -1,0 +1,16 @@
+﻿import { chromium } from "playwright-core";
+const ROOT = "D:/dsh-workspace/hubs-auto";
+const browser = await chromium.launch({ channel: "msedge", headless: true });
+const ctx = await browser.newContext({ storageState: ROOT + "/icourse163-state.json", viewport: { width: 1440, height: 1000 }, locale: "zh-CN" });
+const page = await ctx.newPage();
+await page.goto("https://www.icourse163.org/spoc/learn/HUST-1486416181?tid=1488313494#/learn/quiz?id=1258731638", { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
+await page.waitForTimeout(6000);
+const agree = page.locator(".j-agree").first();
+if (await agree.count()) await agree.check({ timeout: 3000 }).catch(() => {});
+await page.waitForTimeout(500);
+await page.locator(".j-startBtn").first().click({ timeout: 5000 }).catch(e => console.log("ERR", e.message.split("\n")[0]));
+await page.waitForTimeout(5000);
+const txt = (await page.evaluate(() => document.body.innerText)).replace(/\n+/g, " | ");
+console.log("TEXT:", txt);
+const browser2 = page;
+await browser.close();

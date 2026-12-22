@@ -1,0 +1,13 @@
+﻿import { chromium } from "playwright-core";
+import fs from "node:fs";
+const browser = await chromium.launch({ channel: "msedge", headless: true });
+const ctx = await browser.newContext({ storageState: "D:/dsh-workspace/hubs-auto/state.json", locale: "zh-CN" });
+const page = await ctx.newPage();
+await page.goto("https://smartcourse.hust.edu.cn/i-smartcourse/base", { waitUntil: "domcontentloaded", timeout: 60000 });
+const r = await page.request.get("https://smartcourse.hust.edu.cn/mooc-ans/mooc2/js/fill-in-blank.js?v=2026-0717-1900");
+const js = await r.text();
+console.log("STATUS", r.status(), "LEN", js.length);
+fs.writeFileSync("fill-in-blank.js", js);
+const i = js.indexOf("updateAllFillinBlanksData");
+console.log(i >= 0 ? js.slice(Math.max(0,i-600), i+1200) : "not found");
+await browser.close();

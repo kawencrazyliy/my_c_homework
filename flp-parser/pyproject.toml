@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miniflp"
+version = "0.1.0"
+description = "Dependency-free FL Studio .flp reader: channels, notes, mixer routing, automation, MIDI and HTML reports"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["fl-studio", "flp", "midi", "parser", "reverse-engineering"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+
+[project.scripts]
+miniflp = "miniflp.__main__:main"
+
+[tool.setuptools]
+packages = ["miniflp"]

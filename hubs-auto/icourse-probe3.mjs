@@ -1,0 +1,10 @@
+﻿import { chromium } from "playwright-core";
+const ctx = await chromium.launchPersistentContext("D:/dsh-workspace/hubs-auto/icourse-profile", { channel: "msedge", headless: true, viewport: { width: 1440, height: 900 }, locale: "zh-CN" });
+const page = ctx.pages()[0] || await ctx.newPage();
+await page.goto("https://www.icourse163.org/spoc/learn/HUST-1486416181?tid=1488313494", { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
+await page.waitForTimeout(5000);
+await page.locator(".navLoginBtn").first().click().catch(()=>{});
+await page.waitForTimeout(2000);
+const links = await page.evaluate(() => [...document.querySelectorAll(".third-link")].map(e => ({ html: e.outerHTML.slice(0, 300) })));
+console.log(JSON.stringify(links, null, 1));
+await ctx.close();

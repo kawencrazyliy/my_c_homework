@@ -1,0 +1,14 @@
+﻿import fs from "node:fs";
+const t = fs.readFileSync("quiz-582277-work.txt", "utf8").replace(/\r/g, "");
+console.log(t.slice(0, 2600));
+console.log("......");
+const idx = t.indexOf("8 【");
+console.log(t.slice(idx - 100, idx + 600));
+console.log("......");
+const idx19 = t.indexOf("19 【");
+console.log(t.slice(idx19, idx19 + 700));
+console.log("......");
+const idx29 = t.indexOf("29 【");
+console.log(t.slice(idx29, idx29 + 500));
+console.log("......tail......");
+console.log(t.slice(-800));

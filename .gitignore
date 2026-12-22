@@ -1,0 +1,33 @@
+# Python / Node dependencies
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# Compiled binaries and build outputs
+*.exe
+*.dll
+*.obj
+*.pdb
+*.o
+
+# Large audio files
+piano/*.wav
+
+# Browser profiles and stored login sessions (never commit)
+hubs-auto/edge-profile/
+hubs-auto/icourse-profile/
+hubs-auto/state.json
+hubs-auto/icourse163-state.json
+
+# hubs-auto run artifacts: pages, screenshots, logs, extracted data
+hubs-auto/gjaq/
+hubs-auto/*.html
+hubs-auto/*.png
+hubs-auto/*.txt
+hubs-auto/*.log
+hubs-auto/*.pid
+hubs-auto/*.json
+!hubs-auto/package.json
+!hubs-auto/package-lock.json

@@ -1,0 +1,22 @@
+﻿import { chromium } from "playwright-core";
+import fs from "node:fs";
+const ROOT = "D:/dsh-workspace/hubs-auto";
+const browser = await chromium.launch({ channel: "msedge", headless: true });
+const ctx = await browser.newContext({ storageState: ROOT + "/icourse163-state.json", viewport: { width: 1440, height: 900 }, locale: "zh-CN" });
+const page = await ctx.newPage();
+await page.goto("https://www.icourse163.org/spoc/learn/HUST-1486416181?tid=1488313494#/learn/content", { waitUntil: "domcontentloaded", timeout: 60000 }).catch(e => console.log("goto err", e.message.slice(0,100)));
+await page.waitForTimeout(10000);
+console.log("URL", page.url().slice(0, 160), "|", await page.title());
+const info = await page.evaluate(() => {
+  const out = { text: document.body.innerText };
+  const items = [...document.querySelectorAll("[class*='item'], [class*='unit'], [class*='chapter'], [class*='section'], [class*='lesson']")].slice(0, 120).map(e => ({ tag: e.tagName, cls: (e.className||"").toString().slice(0,80), text: (e.innerText||"").trim().replace(/\s+/g," ").slice(0,120) })).filter(x => x.text);
+  return { ...out, items };
+});
+fs.writeFileSync(ROOT + "/icourse-body.txt", info.text);
+console.log("TEXT_LEN", info.text.length);
+console.log(info.text.slice(0, 3000));
+console.log("--- ITEMS ---");
+console.log(JSON.stringify(info.items.slice(0, 80), null, 1).slice(0, 6000));
+fs.writeFileSync(ROOT + "/icourse-learn.html", await page.content());
+await page.screenshot({ path: ROOT + "/icourse-learn2.png", fullPage: true }).catch(() => {});
+await browser.close();

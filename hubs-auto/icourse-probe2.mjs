@@ -1,0 +1,10 @@
+﻿import { chromium } from "playwright-core";
+const ctx = await chromium.launchPersistentContext("D:/dsh-workspace/hubs-auto/icourse-profile", { channel: "msedge", headless: true, viewport: { width: 1440, height: 900 }, locale: "zh-CN" });
+const page = ctx.pages()[0] || await ctx.newPage();
+await page.goto("https://www.icourse163.org/spoc/learn/HUST-1486416181?tid=1488313494", { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
+await page.waitForTimeout(5000);
+await page.locator(".navLoginBtn").first().click().catch(()=>{});
+await page.waitForTimeout(2000);
+const els = await page.evaluate(() => [...document.querySelectorAll("div,span,a,button,i,li")].filter(e => { const c = (e.className||"").toString(); const t=(e.innerText||"").trim(); return /wechat|weixin|qq|weibo|third|第三方|扫码|二维码|qrcode/i.test(c) || /微信|扫码/.test(t); }).map(e => ({ tag: e.tagName, cls: (e.className||"").toString().slice(0, 100), text: (e.innerText||"").trim().slice(0, 40), title: e.getAttribute("title") || "" })));
+console.log(JSON.stringify(els.slice(0, 40), null, 1));
+await ctx.close();

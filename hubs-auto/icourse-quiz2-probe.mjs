@@ -1,0 +1,14 @@
+﻿import { chromium } from "playwright-core";
+const ROOT = "D:/dsh-workspace/hubs-auto";
+const browser = await chromium.launch({ channel: "msedge", headless: true });
+const ctx = await browser.newContext({ storageState: ROOT + "/icourse163-state.json", viewport: { width: 1440, height: 1000 }, locale: "zh-CN" });
+const page = await ctx.newPage();
+await page.goto("https://www.icourse163.org/spoc/learn/HUST-1486416181?tid=1488313494#/learn/quiz?id=1258731638", { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
+await page.waitForTimeout(7000);
+console.log("URL", page.url());
+const t = await page.evaluate(() => document.body.innerText);
+console.log("TEXT:", t.replace(/\n+/g, " | ").slice(0, 1800));
+const btns = await page.evaluate(() => [...document.querySelectorAll("a,button,span,div")].filter(e => e.offsetParent && /查看|结果|详情|重新|再测|重做|错题/.test((e.innerText || "").trim()) && (e.innerText || "").trim().length < 20).map(e => ({ tag: e.tagName, cls: (e.className || "").toString().slice(0, 60), text: e.innerText.trim() })));
+console.log("BTNS:", JSON.stringify(btns));
+await page.screenshot({ path: ROOT + "/icourse-quiz2-result-probe.png" });
+await browser.close();
